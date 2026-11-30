@@ -29,14 +29,16 @@ export function useFilters(experiences: Experience[]) {
   };
 
   // 3. FILTRAR
+  // trim: una búsqueda de solo espacios equivale a no buscar nada
+  const term = filters.search.trim();
   // Escapamos los caracteres especiales para que "(" o "+" no rompan la app
-  const escaped = filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Sin flag "g": con ella, test() recordaría la posición entre un título y otro
   const searchRegex = new RegExp(escaped, 'i');
 
   // Un filtro vacío devuelve true, así cada uno funciona solo o combinado
   const filteredExperiences = experiences.filter((exp) => {
-    const matchesSearch = !filters.search || searchRegex.test(exp.title);
+    const matchesSearch = !term || searchRegex.test(exp.title);
     const matchesCategory = !filters.category || exp.category === filters.category;
     const matchesDestination =
       !filters.destination || exp.destination.country === filters.destination;
