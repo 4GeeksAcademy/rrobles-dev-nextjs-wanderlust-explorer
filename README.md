@@ -34,3 +34,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Design References
+- **Airbnb Experiences**: [https://www.airbnb.cl/s/experiences] — me inspiró: tarjetas con imagen grande y precio visible
+![Airbnb Experiences](public/design-refs/airbnb-experiences.png)
+
+- **GetYourGuide**: [https://www.getyourguide.com/es-es/] — me inspiró: barra de filtros arriba de la grilla
+![Get Your Guide](public/design-refs/get-your-guide.png)
