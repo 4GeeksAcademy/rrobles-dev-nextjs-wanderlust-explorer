@@ -1,6 +1,6 @@
 'use client';
 
-import ExperienceCard from '@/components/ExperienceCard';
+import ExperienceGrid from '@/components/ExperienceGrid';
 import FilterBar from '@/components/FilterBar';
 import SearchBar from '@/components/SearchBar';
 import { useFavorites } from '@/context/FavoritesContext';
@@ -35,16 +35,11 @@ export default function ExperienceExplorer() {
       {count === 0 ? (
         <p className="py-12 text-center">No se encontraron resultados</p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredExperiences.map((experience) => (
-            <ExperienceCard
-              key={experience.id}
-              experience={experience}
-              isFavorite={isFavorite(experience.id)}
-              onToggleFavorite={toggleFavorite}
-            />
-          ))}
-        </div>
+        <ExperienceGrid
+          experiences={filteredExperiences}
+          isFavorite={isFavorite}
+          onToggleFavorite={toggleFavorite}
+        />
       )}
     </div>
   );
