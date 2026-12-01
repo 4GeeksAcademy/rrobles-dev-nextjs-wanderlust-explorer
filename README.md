@@ -1,39 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wanderlust Explorer
 
-## Getting Started
+Explorador de experiencias de viaje para Wanderlust Labs (MVP). Proyecto del bootcamp 4Geeks AI Engineering.
 
-First, run the development server:
+**Demo:** https://wanderlust-explorer-eight.vercel.app
 
+## Funcionalidades
+- 5 rutas con navegación del lado del cliente: Home, Explorador, Detalle, Favoritos, Perfil
+- Búsqueda por título (regex case-insensitive) + filtros de categoría y destino, combinables
+- Filtros sincronizados con la URL: los links se pueden compartir y los inputs se prellenan
+- Favoritos en estado compartido (sin persistencia, según el alcance)
+
+## Stack
+Next.js 16 (App Router) · React · TypeScript · Tailwind CSS v4
+
+## Cómo correrlo
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Decisiones técnicas
+- **La URL como fuente de verdad de los filtros**: para que se pueda compartir una búsqueda entre usuarios usando la url manteniendo los filtros y los resultados.
+- **Favoritos con Context + `useFavorites`**: como el layout recibe las páginas como `children`, no puede pasarles props. Con Context, cualquier página puede leer y cambiar los favoritos usando `useFavorites`.
+- **`router.replace` en vez de `push`**: para que al escribir en el buscador la URL cambie a `?search=...` sin añadir una entrada al historial con cada letra, y el botón "atrás" solo deba usarse una vez para salir del explorador.
+- **Dataset**: 100 experiencias generadas con un asistente de IA en `src/data/experiences.ts`
 
 ## Design References
 - **Airbnb Experiences**: [https://www.airbnb.cl/s/experiences] — me inspiró: tarjetas con imagen grande y precio visible
@@ -41,3 +31,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 - **GetYourGuide**: [https://www.getyourguide.com/es-es/] — me inspiró: barra de filtros arriba de la grilla
 ![Get Your Guide](public/design-refs/get-your-guide.png)
+
+## Versiones
+- **v1.0.0** — MVP completo según la spec
+
+## Roadmap
+- Persistir favoritos (localStorage o backend)
+- Mantener los filtros al volver desde el detalle
+- Filtro por precio y ordenamiento
+- `generateMetadata` para SEO en el detalle
