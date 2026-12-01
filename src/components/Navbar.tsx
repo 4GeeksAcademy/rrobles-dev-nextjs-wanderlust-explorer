@@ -20,11 +20,12 @@ export default function Navbar() {
 
   return (
     <header className="border-b bg-white">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      {/* flex-wrap: en pantallas muy angostas los links bajan a una segunda línea */}
+      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
         <Link href="/" className="text-lg font-bold text-gray-900">
           Wanderlust
         </Link>
-        <ul className="flex gap-4 text-sm">
+        <ul className="flex gap-3 text-sm sm:gap-4">
           {links.map(({ href, label }) => (
             <li key={href}>
               <Link
